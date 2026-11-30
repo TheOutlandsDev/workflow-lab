@@ -25,3 +25,10 @@ A future package containing compiled web assets, a container, a wheel bundle, br
 The earlier hosted CI run passed clean installs, 33 backend methods and eight UI fixtures but failed the certifi and Vitest-related advisory gates. This edition updates certifi to 2026.10.19 and Vitest to 4.1.12, preserving full dependency audit policy and existing test assertions. The Python security notice also requires pip's vendored certificate bundle to change; each hosted venv first bootstraps the separate pip 26.2.2 wheel with a reviewed SHA-256. Only that bootstrap wheel is artifact-hash pinned; the application requirements remain version-pinned.
 
 Fresh installation, tests/build, installed closure and both advisory-service results must be checked for the new commit. No ignore list, force fix, dependency override or severity exemption is added. An advisory-free audit at one time is not a guarantee that no vulnerability exists. This CI does not rerun the historical database/connected-browser exercises. See [CI scope](ci.md) and [publication notes](../PUBLICATION-NOTES.md).
+
+## Published audit follow-up
+
+The first public Workflow Lab audit flagged Vite 6.4.4 and `opentelemetry-api` 1.45.1. The update moves those packages to Vite 6.4.5 and `opentelemetry-api` 1.45.2. The React, API, database and seeded replay source stay at the published baseline. Both dependency audits continue using the repository's existing failure policy.
+
+- [Vite advisory](https://github.com/vitejs/vite/security/advisories/GHSA-8g5g-mxqh-grgj)
+- [OpenTelemetry advisory](https://github.com/open-telemetry/opentelemetry-python/security/advisories/GHSA-mf5v-w3w3-f6cg)

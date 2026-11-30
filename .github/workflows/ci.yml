@@ -1,0 +1,135 @@
+name: Workflow Lab CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workflow-lab-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONNOUSERSITE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  backend:
+    name: Clean Python install and backend tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          check-latest: true
+      - name: Record runtime and verify application baseline
+        run: |
+          python --version
+          sha256sum --check PROGRAM-SHA256SUMS
+      - name: Install pinned application dependencies in an empty virtual environment
+        run: |
+          python -m venv "$RUNNER_TEMP/backend-venv"
+          "$RUNNER_TEMP/backend-venv/bin/python" -m pip --version
+          "$RUNNER_TEMP/backend-venv/bin/python" -m pip --isolated install --no-cache-dir --only-binary=:all: --require-hashes -r tools/ci-bootstrap-requirements.txt
+          "$RUNNER_TEMP/backend-venv/bin/python" -m pip --version
+          "$RUNNER_TEMP/backend-venv/bin/python" -m pip --isolated install --no-cache-dir --only-binary=:all: -r apps/api/requirements-test-lock.txt
+          "$RUNNER_TEMP/backend-venv/bin/python" -m pip check
+          "$RUNNER_TEMP/backend-venv/bin/python" -m pip list --format=json
+      - name: Run in-process backend suites
+        run: '"$RUNNER_TEMP/backend-venv/bin/python" -B tools/check.py'
+
+  frontend:
+    name: Clean Node install, UI fixtures and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.21.0"
+          package-manager-cache: false
+      - name: Record runtime
+        run: |
+          node --version
+          npm --version
+      - name: Install exact lock without lifecycle scripts
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/workflow-lab-npm-cache
+        run: npm ci --ignore-scripts --include=dev --include=optional --no-audit --no-fund
+      - name: Check installed dependency tree
+        run: npm ls --all
+      - name: Run mocked UI fixture tests
+        run: npm test
+      - name: Type-check and build
+        run: npm run build
+      - name: Keep dependency inputs unchanged
+        run: git diff --exit-code -- package.json package-lock.json
+
+  python-dependencies:
+    name: Python advisory audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          check-latest: true
+      - name: Install the isolated audit tool
+        run: |
+          python -m venv "$RUNNER_TEMP/audit-venv"
+          "$RUNNER_TEMP/audit-venv/bin/python" -m pip --version
+          "$RUNNER_TEMP/audit-venv/bin/python" -m pip --isolated install --no-cache-dir --only-binary=:all: --require-hashes -r tools/ci-bootstrap-requirements.txt
+          "$RUNNER_TEMP/audit-venv/bin/python" -m pip --version
+          "$RUNNER_TEMP/audit-venv/bin/python" -m pip --isolated install --no-cache-dir --only-binary=:all: pip-audit==2.10.1
+      - name: Record audit tool version
+        run: '"$RUNNER_TEMP/audit-venv/bin/pip-audit" --version'
+      - name: Audit every pinned application requirement
+        run: '"$RUNNER_TEMP/audit-venv/bin/pip-audit" --strict --no-deps --disable-pip -r apps/api/requirements-test-lock.txt'
+
+  node-dependencies:
+    name: npm advisory audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.21.0"
+          package-manager-cache: false
+      - name: Record audit runtime
+        run: |
+          node --version
+          npm --version
+      - name: Audit the full lock including development and optional dependencies
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/workflow-lab-npm-audit-cache
+        run: npm audit --package-lock-only --include=dev --include=optional
+      - name: Keep dependency inputs unchanged
+        run: git diff --exit-code -- package.json package-lock.json

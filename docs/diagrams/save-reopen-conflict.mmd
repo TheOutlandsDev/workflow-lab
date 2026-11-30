@@ -1,0 +1,37 @@
+%% Source sequence. DB mode is selected explicitly; no production login is implied.
+sequenceDiagram
+  actor U as Fictional operator
+  participant W as React worksheet
+  participant A as FastAPI guards
+  participant R as PostgreSQL repository
+  participant D as Disposable PostgreSQL
+  U->>W: Edit local inputs (dirty; clear old calculation)
+  W->>A: PATCH draft + expected version
+  A->>A: Validate and authorize synthetic principal
+  A->>R: update_draft(expected version)
+  R->>D: Begin transaction; lock draft; compare version
+  alt Version matches
+    R->>D: Write draft and lines; increment version; success audit
+    D-->>R: Commit
+    R-->>A: Saved revision
+    A-->>W: Saved revision + new version
+    W->>A: POST calculate(expected saved version)
+    A-->>W: Calculation or separate calculation error
+    Note over W: Save can succeed while calculation fails; report both honestly.
+  else Conflict (changed or superseded draft)
+    D-->>R: No draft mutation or success audit committed
+    R-->>A: Conflict
+    A-->>W: HTTP 409
+    Note over W: Keep local inputs dirty; offer explicit discard and reload.
+    U->>W: Choose discard and reload
+    W->>A: GET current saved estimate
+    A-->>W: Current revision; then calculate when policy exists
+  end
+  Note over A,D: Reopen after API restart uses retained disposable DB, not the default memory mode.
+  U->>W: Open existing job / estimate
+  W->>A: GET saved record chain and current revision
+  A->>R: Read consistent snapshot
+  R->>D: Read records and lines
+  D-->>R: Saved snapshot and lines
+  R-->>A: Saved record chain
+  A-->>W: Hydrate worksheet; calculate if policy exists

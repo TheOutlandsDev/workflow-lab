@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1540" viewBox="0 0 1400 1540" role="img" aria-labelledby="title desc"><title id="title">The record chain and its revision boundary</title><desc id="desc">Seven tables, seven foreign-key relationships including current-revision pointer; audit IDs are metadata references rather than foreign keys.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#202027" /></marker><marker id="redarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#BD2637" /></marker></defs><rect width="100%" height="100%" fill="#FFFFFF" /><g font-family="Carlito, Arial, sans-serif">
+<text x="50" y="42" fill="#BD2637" font-size="20" font-weight="700" letter-spacing="2">OUTLANDS // BEYOND THE WALL</text>
+<text x="50" y="86" fill="#202027" font-size="32" font-weight="700">The record chain and its revision boundary</text>
+<text x="50" y="120" fill="#5A5662" font-size="21">SELECTED POSTGRESQL SCHEMA · ABBREVIATED COLUMNS, EXPLICIT CONSTRAINTS</text>
+<path d="M50 140 H1350" stroke="#BD2637" stroke-width="4" />
+<rect x="60" y="190" width="330" height="260" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="78" y="224" fill="#202027" font-size="24" font-weight="700">customers</text>
+<text x="78" y="259" fill="#202027" font-size="21" font-weight="400">id : UUID / PK</text>
+<text x="78" y="287" fill="#202027" font-size="21" font-weight="400">name, email, phone</text>
+<text x="78" y="315" fill="#202027" font-size="21" font-weight="400">version, timestamps</text>
+<rect x="535" y="190" width="330" height="260" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="553" y="224" fill="#202027" font-size="24" font-weight="700">properties</text>
+<text x="553" y="259" fill="#202027" font-size="21" font-weight="400">id : UUID / PK</text>
+<text x="553" y="287" fill="#202027" font-size="21" font-weight="400">customer_id : FK</text>
+<text x="553" y="315" fill="#202027" font-size="21" font-weight="400">address, version</text>
+<rect x="1010" y="190" width="330" height="260" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="1028" y="224" fill="#202027" font-size="24" font-weight="700">jobs</text>
+<text x="1028" y="259" fill="#202027" font-size="21" font-weight="400">id : UUID / PK</text>
+<text x="1028" y="287" fill="#202027" font-size="21" font-weight="400">customer_id : FK</text>
+<text x="1028" y="315" fill="#202027" font-size="21" font-weight="400">property_id : FK</text>
+<text x="1028" y="343" fill="#202027" font-size="21" font-weight="400">job_number, category</text>
+<text x="1028" y="371" fill="#202027" font-size="21" font-weight="400">status, scope_summary, version</text>
+<rect x="60" y="650" width="330" height="260" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="78" y="684" fill="#202027" font-size="24" font-weight="700">estimates</text>
+<text x="78" y="719" fill="#202027" font-size="21" font-weight="400">id : UUID / PK</text>
+<text x="78" y="747" fill="#202027" font-size="21" font-weight="400">job_id : FK</text>
+<text x="78" y="775" fill="#202027" font-size="21" font-weight="400">current_revision_id : FK</text>
+<text x="78" y="803" fill="#202027" font-size="21" font-weight="400">estimate_number</text>
+<rect x="535" y="650" width="330" height="260" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="553" y="684" fill="#202027" font-size="24" font-weight="700">estimate_revisions</text>
+<text x="553" y="719" fill="#202027" font-size="21" font-weight="400">id : UUID / PK</text>
+<text x="553" y="747" fill="#202027" font-size="21" font-weight="400">estimate_id : FK</text>
+<text x="553" y="775" fill="#202027" font-size="21" font-weight="400">revision_no, version</text>
+<text x="553" y="803" fill="#202027" font-size="21" font-weight="400">state, scope, policy fields</text>
+<rect x="1010" y="650" width="330" height="260" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="1028" y="684" fill="#202027" font-size="24" font-weight="700">estimate_line_items</text>
+<text x="1028" y="719" fill="#202027" font-size="21" font-weight="400">id : UUID / PK</text>
+<text x="1028" y="747" fill="#202027" font-size="21" font-weight="400">revision_id : FK</text>
+<text x="1028" y="775" fill="#202027" font-size="21" font-weight="400">position, category</text>
+<text x="1028" y="803" fill="#202027" font-size="21" font-weight="400">quantity, unit_cost</text>
+<text x="1028" y="831" fill="#202027" font-size="21" font-weight="400">optional labor fields</text>
+<polyline points="390,285 535,285" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="425" y="243" width="70" height="32" rx="4" fill="white" />
+<text x="431" y="265" fill="#5A5662" font-size="20" font-weight="400">E01</text>
+<polyline points="865,285 1010,285" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="900" y="243" width="70" height="32" rx="4" fill="white" />
+<text x="906" y="265" fill="#5A5662" font-size="20" font-weight="400">E03</text>
+<polyline points="225,450 225,510 1175,510 1175,450" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="680" y="482" width="70" height="32" rx="4" fill="white" />
+<text x="686" y="504" fill="#5A5662" font-size="20" font-weight="400">E02</text>
+<polyline points="1240,450 1240,560 225,560 225,650" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="700" y="533" width="70" height="32" rx="4" fill="white" />
+<text x="706" y="555" fill="#5A5662" font-size="20" font-weight="400">E04</text>
+<polyline points="390,745 535,745" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="425" y="703" width="70" height="32" rx="4" fill="white" />
+<text x="431" y="725" fill="#5A5662" font-size="20" font-weight="400">E05</text>
+<polyline points="535,820 390,820" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="425" y="828" width="70" height="32" rx="4" fill="white" />
+<text x="431" y="850" fill="#5A5662" font-size="20" font-weight="400">E06</text>
+<polyline points="865,745 1010,745" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="900" y="703" width="70" height="32" rx="4" fill="white" />
+<text x="906" y="725" fill="#5A5662" font-size="20" font-weight="400">E07</text>
+<rect x="60" y="965" width="1280" height="175" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="78" y="999" fill="#202027" font-size="24" font-weight="700">audit_events — metadata references; no drawn foreign key</text>
+<text x="78" y="1034" fill="#202027" font-size="21" font-weight="400">id, occurred_at, actor_id / roles, request_id, action, resource_type / resource_id, outcome, transaction_id</text>
+<text x="78" y="1062" fill="#202027" font-size="21" font-weight="400">Successful data write and success audit share one transaction. Authorization / denial audit is separate.</text>
+<text x="78" y="1090" fill="#202027" font-size="21" font-weight="400">Guards reject UPDATE / DELETE / TRUNCATE; privileged schema or trigger changes remain outside scope.</text>
+<text x="60" y="1195" fill="#202027" font-size="22" font-weight="700">Relationship register — referenced row → referencing row. E06 is the current-revision pointer.</text>
+<text x="60" y="1240" fill="#202027" font-size="20" font-weight="400">E01  Customer → properties: one customer, zero or more</text>
+<text x="60" y="1264" fill="#202027" font-size="20" font-weight="400">properties.</text>
+<text x="740" y="1240" fill="#202027" font-size="20" font-weight="400">E02  Customer → jobs: one customer, zero or more jobs.</text>
+<text x="60" y="1307" fill="#202027" font-size="20" font-weight="400">E03  Property → jobs: composite owner match (property_id,</text>
+<text x="60" y="1331" fill="#202027" font-size="20" font-weight="400">customer_id).</text>
+<text x="740" y="1307" fill="#202027" font-size="20" font-weight="400">E04  Job → estimates: one job, zero or more estimates.</text>
+<text x="60" y="1374" fill="#202027" font-size="20" font-weight="400">E05  Estimate → revisions: one or more revisions; unique</text>
+<text x="60" y="1398" fill="#202027" font-size="20" font-weight="400">revision number.</text>
+<text x="740" y="1374" fill="#202027" font-size="20" font-weight="400">E06  Revision → estimate: the required current pointer</text>
+<text x="740" y="1398" fill="#202027" font-size="20" font-weight="400">stays within its estimate.</text>
+<text x="60" y="1441" fill="#202027" font-size="20" font-weight="400">E07  Revision → line items: ordered positions are unique</text>
+<text x="60" y="1465" fill="#202027" font-size="20" font-weight="400">per revision.</text>
+<text x="740" y="1441" fill="#202027" font-size="20" font-weight="400">Policy is never confirmed; tax mode remains UNDETERMINED.</text>
+<text x="60" y="1510" fill="#5A5662" font-size="20" font-weight="400">Source: migrations 0001 / 0002. The current pointer constraint is deferred. No private records are represented.</text>
+<text x="78" y="1118" fill="#202027" font-size="21" font-weight="400">Test context: database owner/superuser. Restricted application-role acceptance is not established.</text></g></svg>

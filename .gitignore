@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+dist/
+.postgres-test/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.coverage
+htmlcov/
+test-results/
+*.log
+.private/

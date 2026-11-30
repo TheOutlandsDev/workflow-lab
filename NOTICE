@@ -1,0 +1,9 @@
+OUTLANDS Workflow Lab
+Copyright 2026 Connor O'Shea (TheOutlandsDev)
+
+A selected synthetic full-stack learning application, adapted with AI assistance.
+See PROVENANCE.md for the scope of the selected source and adaptation.
+
+This notice is informational and does not modify the Apache License, Version 2.0.
+Third-party dependencies retain their own licenses; their implementations are not
+included in this source distribution. See docs/dependencies.md.

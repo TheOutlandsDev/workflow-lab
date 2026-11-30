@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1510" viewBox="0 0 1400 1510" role="img" aria-labelledby="title desc"><title id="title">Save, conflict and reopen are different outcomes</title><desc id="desc">Successful save, version conflict and explicit reopen paths, with local input preservation and no production identity claim.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#202027"/></marker><marker id="redarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#BD2637"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><g font-family="Carlito, Arial, sans-serif">
+<text x="50" y="42" fill="#BD2637" font-size="20" font-weight="700" letter-spacing="2">OUTLANDS // BEYOND THE WALL</text>
+<text x="50" y="86" fill="#202027" font-size="32" font-weight="700">Save, conflict and reopen are different outcomes</text>
+<text x="50" y="120" fill="#5A5662" font-size="21">DATABASE PREVIEW SEQUENCE · IMPLEMENTED SOURCE; ACCEPTANCE IS A SEPARATE RECEIPT</text>
+<path d="M50 140 H1350" stroke="#BD2637" stroke-width="4"/>
+<rect x="60" y="175" width="320" height="57" rx="6" fill="#F2EFF3" stroke="#ACA5AF"/>
+<text x="75" y="212" fill="#202027" font-size="23" font-weight="700">React worksheet</text>
+<path d="M220 232 V1430" stroke="#ACA5AF" stroke-dasharray="5 6" stroke-width="2"/>
+<rect x="500" y="175" width="320" height="57" rx="6" fill="#F2EFF3" stroke="#ACA5AF"/>
+<text x="515" y="212" fill="#202027" font-size="23" font-weight="700">FastAPI guards</text>
+<path d="M660 232 V1430" stroke="#ACA5AF" stroke-dasharray="5 6" stroke-width="2"/>
+<rect x="980" y="175" width="320" height="57" rx="6" fill="#F2EFF3" stroke="#ACA5AF"/>
+<text x="995" y="212" fill="#202027" font-size="23" font-weight="700">PostgreSQL repository / DB</text>
+<path d="M1140 232 V1430" stroke="#ACA5AF" stroke-dasharray="5 6" stroke-width="2"/>
+<rect x="50" y="260" width="1300" height="42" fill="#202027"/>
+<text x="65" y="289" fill="#FFFFFF" font-size="23" font-weight="700">A / SAVE SUCCEEDS — SAVE STATUS IS INDEPENDENT OF CALCULATION STATUS</text>
+<polyline points="220,355 660,355" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="232" y="321" width="416" height="32" rx="4" fill="white"/>
+<text x="238" y="343" fill="#5A5662" font-size="20" font-weight="400">PATCH inputs + expected version</text>
+<polyline points="660,415 1140,415" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="672" y="381" width="456" height="32" rx="4" fill="white"/>
+<text x="678" y="403" fill="#5A5662" font-size="20" font-weight="400">Validate / authorize; update draft</text>
+<rect x="865" y="445" width="475" height="140" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2"/>
+<text x="883" y="479" fill="#202027" font-size="24" font-weight="700">One transaction</text>
+<text x="883" y="514" fill="#202027" font-size="21" font-weight="400">Lock + compare version; write draft / lines.</text>
+<text x="883" y="542" fill="#202027" font-size="21" font-weight="400">Increment version + success audit; commit.</text>
+<polyline points="1140,640 660,640" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="672" y="606" width="456" height="32" rx="4" fill="white"/>
+<text x="678" y="628" fill="#5A5662" font-size="20" font-weight="400">Saved revision + new version</text>
+<polyline points="660,700 220,700" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="232" y="666" width="416" height="32" rx="4" fill="white"/>
+<text x="238" y="688" fill="#5A5662" font-size="20" font-weight="400">Confirm save; clear dirty flag</text>
+<polyline points="220,760 660,760" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="232" y="726" width="416" height="32" rx="4" fill="white"/>
+<text x="238" y="748" fill="#5A5662" font-size="20" font-weight="400">Calculate with saved expected version</text>
+<polyline points="660,820 220,820" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="232" y="786" width="416" height="32" rx="4" fill="white"/>
+<text x="238" y="808" fill="#5A5662" font-size="20" font-weight="400">Calculation OR explicit calculation error</text>
+<text x="65" y="864" fill="#5A5662" font-size="21" font-weight="400">Editing inputs clears the prior result. A calculation error after commit does not undo a successful save.</text>
+<rect x="50" y="900" width="1300" height="42" fill="#202027"/>
+<text x="65" y="929" fill="#FFFFFF" font-size="23" font-weight="700">B / VERSION CONFLICT — NO SUCCESSFUL DRAFT MUTATION</text>
+<polyline points="1140,980 660,980" fill="none" stroke="#BD2637" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#redarrow)"/>
+<rect x="672" y="946" width="456" height="32" rx="4" fill="white"/>
+<text x="678" y="968" fill="#5A5662" font-size="20" font-weight="400">Version changed / superseded: conflict</text>
+<polyline points="660,1040 220,1040" fill="none" stroke="#BD2637" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#redarrow)"/>
+<rect x="232" y="1006" width="416" height="32" rx="4" fill="white"/>
+<text x="238" y="1028" fill="#5A5662" font-size="20" font-weight="400">HTTP 409; preserve local dirty inputs</text>
+<polyline points="220,1100 660,1100" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="232" y="1066" width="416" height="32" rx="4" fill="white"/>
+<text x="238" y="1088" fill="#5A5662" font-size="20" font-weight="400">Only after user chooses: discard + GET</text>
+<polyline points="660,1160 220,1160" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="232" y="1126" width="416" height="32" rx="4" fill="white"/>
+<text x="238" y="1148" fill="#5A5662" font-size="20" font-weight="400">Current saved revision; hydrate worksheet</text>
+<rect x="50" y="1210" width="1300" height="42" fill="#202027"/>
+<text x="65" y="1239" fill="#FFFFFF" font-size="23" font-weight="700">C / REOPEN AFTER API RESTART — REQUIRES THE DATABASE MODE</text>
+<polyline points="220,1290 660,1290" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="232" y="1256" width="416" height="32" rx="4" fill="white"/>
+<text x="238" y="1278" fill="#5A5662" font-size="20" font-weight="400">Open saved job / estimate</text>
+<polyline points="660,1345 1140,1345" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="672" y="1311" width="456" height="32" rx="4" fill="white"/>
+<text x="678" y="1333" fill="#5A5662" font-size="20" font-weight="400">Read snapshot and ordered lines</text>
+<polyline points="1140,1400 660,1400" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="672" y="1366" width="456" height="32" rx="4" fill="white"/>
+<text x="678" y="1388" fill="#5A5662" font-size="20" font-weight="400">Return saved record chain</text>
+<polyline points="660,1455 220,1455" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="232" y="1421" width="416" height="32" rx="4" fill="white"/>
+<text x="238" y="1443" fill="#5A5662" font-size="20" font-weight="400">Hydrate; calculate if policy exists</text>
+<text x="50" y="1492" fill="#5A5662" font-size="20" font-weight="400">Local synthetic preview only. Memory mode loses records on restart. No production login or final issue is shown.</text>
+</g></svg>

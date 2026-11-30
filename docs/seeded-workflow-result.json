@@ -1,0 +1,35 @@
+{
+  "observed": {
+    "calculation": {
+      "can_submit_or_issue": false,
+      "direct_cost": "100.00",
+      "http_status": 200,
+      "overhead_recovery": "10.00",
+      "price_before_tax": "146.67",
+      "priced_cost_base": "110.00"
+    },
+    "conflict": {
+      "detail": "revision version conflict",
+      "http_status": 409,
+      "price_before_tax_after_conflict": "146.67",
+      "saved_estimate_unchanged": true
+    },
+    "reopen": {
+      "different_api_process": true,
+      "http_status": 200,
+      "quantity": "1.0000",
+      "revision_no": 1,
+      "same_estimate": true,
+      "same_saved_revision": true,
+      "state": "DRAFT",
+      "unit_cost": "100.0000",
+      "version": 2
+    },
+    "save": {
+      "http_status": 200,
+      "version": 2
+    }
+  },
+  "result": "PASS",
+  "synthetic_fixture": true
+}

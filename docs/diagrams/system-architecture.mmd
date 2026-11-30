@@ -1,0 +1,16 @@
+%% Logical source architecture; source implementation is not fresh runtime acceptance.
+flowchart LR
+  U["Fictional operator"] --> W["React + TypeScript worksheet"]
+  W -->|same-origin API requests| A["FastAPI preview guards<br/>validation + trusted synthetic principal"]
+  A --> D["Python domain rules<br/>Decimal calculations"]
+  A --> R{"Repository selected<br/>at app construction"}
+  R -->|default| M["In-memory foundation<br/>records lost on restart"]
+  R -->|explicit DB preview| P["psycopg repository<br/>private disposable socket"]
+  P --> DB[("Disposable PostgreSQL<br/>Alembic + SQLAlchemy migrations")]
+  P --> AU["Successful write + audit event<br/>one database transaction"]
+  AU --> DB
+  A --> AR["Authorization / denial audit<br/>selected memory or database sink"]
+  F["PROPOSED: production login<br/>not implemented or accepted"]
+  X["BLOCKED: approval, issue, external integrations<br/>not part of this learning workflow"]
+  classDef gate fill:#f9e9eb,stroke:#bc2637,color:#18171d;
+  class F,X gate;

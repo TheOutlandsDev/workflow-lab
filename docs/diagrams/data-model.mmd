@@ -1,0 +1,68 @@
+%% Migration 0002 guards UPDATE/DELETE and TRUNCATE; privileged schema changes are outside this boundary.
+%% Disposable checks use database owner/superuser, not a restricted application role.
+%% Selected PostgreSQL schema; fields abbreviated, constraints described in README.
+erDiagram
+  customers ||--o{ properties : owns
+  customers ||--o{ jobs : requests
+  properties ||--o{ jobs : locates
+  jobs ||--o{ estimates : contains
+  estimates ||--|{ estimate_revisions : has
+  estimate_revisions ||--o| estimates : "current pointer: same estimate"
+  estimate_revisions ||--o{ estimate_line_items : contains
+  customers {
+    uuid id PK
+    string name
+    string email
+    string phone
+    int version
+  }
+  properties {
+    uuid id PK
+    uuid customer_id FK
+    string address
+    int version
+  }
+  jobs {
+    uuid id PK
+    uuid customer_id FK
+    uuid property_id FK
+    string job_number
+    string category
+    string status
+    int version
+  }
+  estimates {
+    uuid id PK
+    uuid job_id FK
+    uuid current_revision_id FK
+    string estimate_number
+  }
+  estimate_revisions {
+    uuid id PK
+    uuid estimate_id FK
+    int revision_no
+    int version
+    string state
+    string scope
+    string policy_method
+    decimal policy_rate
+  }
+  estimate_line_items {
+    uuid id PK
+    uuid revision_id FK
+    int position
+    string category
+    decimal quantity
+    decimal unit_cost
+  }
+  audit_events {
+    uuid id PK
+    string actor_id
+    string_array actor_roles
+    uuid request_id
+    string resource_type
+    string resource_id
+    string action
+    string outcome
+    bigint transaction_id
+  }

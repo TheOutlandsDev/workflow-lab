@@ -1,0 +1,85 @@
+{
+  "edition": "local-review-v1",
+  "status": "LOCAL_REVIEW_CANDIDATE_NOT_UPLOADED",
+  "sourceSetSha256": "0b6aee961223fb97bf1c0688fbb34cb8e8dda32cfae5914b60a3ec2a0514821e",
+  "sourceSetFiles": 35,
+  "backend": {
+    "framework": "unittest / ASGI",
+    "passed": 33,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "framework": "Vitest / jsdom fixture responses",
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+  },
+  "build": {
+    "typescript": "PASS",
+    "vite": "PASS"
+  },
+  "memoryHttp": {
+    "status": "PASS",
+    "data": "fictional",
+    "releaseBlocked": true
+  },
+  "postgres": {
+    "status": "PASS",
+    "version": "14.24",
+    "tablesInSyntheticRestore": 7,
+    "invalidNumericPoliciesRejected": 12,
+    "auditTruncateChecks": 2,
+    "migrationUpgradeDowngrade": true,
+    "apiRestartPersistence": true,
+    "transactionRollback": true,
+    "concurrentSnapshots": true,
+    "syntheticRestore": "PASS",
+    "temporaryClusterRemoved": true,
+    "restrictedApplicationRoleTested": false
+  },
+  "connectedBrowser": {
+    "status": "PASS",
+    "modes": [
+      "flow",
+      "verify",
+      "failures",
+      "navigation",
+      "unavailable"
+    ],
+    "chromeSandboxEnabled": true,
+    "apiProcessReopen": true,
+    "revisionAfterReopen": 2,
+    "staleConflictKeepsInputs": true,
+    "explicitReload": true,
+    "failedSaveKeepsInputs": true,
+    "unavailableFalseSuccess": false,
+    "desktopContentWidth": 1425,
+    "mobileViewportWidth": 390,
+    "mobileContentWidth": 390,
+    "physicalPhoneTested": false
+  },
+  "environment": {
+    "os": "Linux",
+    "python": "3.10.12",
+    "node": "24.21.0",
+    "postgresql": "14.24"
+  },
+  "publication": {
+    "uploaded": false,
+    "license": "UNASSIGNED",
+    "productionAuthentication": false,
+    "defaultApiStorage": "VOLATILE"
+  },
+  "remainingGates": [
+    "Owner review before upload",
+    "Explicit project license choice",
+    "Fresh dependency install and artifact integrity checks",
+    "Dependency advisory audit",
+    "Other platforms and physical-device acceptance",
+    "Typed successful OpenAPI response models",
+    "Production identity/deployment/recovery are outside this lab"
+  ],
+  "counting": "Separate framework methods and integration stages; reruns and grouped SQL assertions are not added to unique-test totals."
+}

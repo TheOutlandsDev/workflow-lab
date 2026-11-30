@@ -1,0 +1,33 @@
+{
+  "customer": {
+    "name": "Fictional Workshop Customer",
+    "email": "workshop.customer@example.invalid"
+  },
+  "property": {
+    "address": "100 Fictional Way"
+  },
+  "job": {
+    "category": "BOILER",
+    "scope_summary": "Replace one sample circulator"
+  },
+  "draft": {
+    "version": 1,
+    "scope": "Supply and install a fictional circulator",
+    "lines": [
+      {
+        "category": "MATERIAL",
+        "description": "Fictional circulator",
+        "quantity": "1.0000",
+        "unit_cost": "100.0000"
+      }
+    ],
+    "policy": {
+      "version": "synthetic-preview-v1",
+      "method": "TARGET_GROSS_MARGIN",
+      "rate": "0.250000",
+      "contingency_rate": "0.000000",
+      "overhead_rate": "0.100000"
+    }
+  },
+  "stale_unit_cost": "200.0000"
+}

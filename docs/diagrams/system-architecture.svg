@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1220" viewBox="0 0 1200 1220" role="img" aria-labelledby="title desc"><title id="title">A workflow with two storage modes</title><desc id="desc">Implemented logical components with explicitly selected volatile or database adapter; production identity and final issue are absent.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#202027" /></marker><marker id="redarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#BD2637" /></marker></defs><rect width="100%" height="100%" fill="#FFFFFF" /><g font-family="Carlito, Arial, sans-serif">
+<text x="50" y="42" fill="#BD2637" font-size="20" font-weight="700" letter-spacing="2">OUTLANDS // BEYOND THE WALL</text>
+<text x="50" y="86" fill="#202027" font-size="32" font-weight="700">A workflow with two storage modes</text>
+<text x="50" y="120" fill="#5A5662" font-size="21">SOURCE ARCHITECTURE · FRESH TEST RESULTS ARE RECORDED SEPARATELY</text>
+<path d="M50 140 H1150" stroke="#BD2637" stroke-width="4" />
+<rect x="50" y="185" width="300" height="140" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="68" y="219" fill="#202027" font-size="24" font-weight="700">Browser worksheet</text>
+<text x="68" y="254" fill="#202027" font-size="21" font-weight="400">React + TypeScript</text>
+<text x="68" y="282" fill="#202027" font-size="20" font-weight="400">Local edits + save feedback</text>
+<rect x="450" y="185" width="700" height="140" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="468" y="219" fill="#202027" font-size="24" font-weight="700">Loopback FastAPI preview</text>
+<text x="468" y="254" fill="#202027" font-size="21" font-weight="400">Input validation + trusted synthetic principal</text>
+<text x="468" y="282" fill="#202027" font-size="21" font-weight="400">No production login; request headers are not identities</text>
+<polyline points="350,255 450,255" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="355" y="209" width="85" height="32" rx="4" fill="white" />
+<text x="361" y="231" fill="#5A5662" font-size="20" font-weight="400">API</text>
+<rect x="450" y="380" width="325" height="140" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="468" y="414" fill="#202027" font-size="24" font-weight="700">Domain rules</text>
+<text x="468" y="449" fill="#202027" font-size="21" font-weight="400">Validated records and lines</text>
+<text x="468" y="477" fill="#202027" font-size="21" font-weight="400">Decimal draft calculations</text>
+<rect x="825" y="380" width="325" height="140" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="843" y="414" fill="#202027" font-size="24" font-weight="700">Adapter choice</text>
+<text x="843" y="449" fill="#202027" font-size="21" font-weight="400">Chosen at app construction</text>
+<text x="843" y="477" fill="#202027" font-size="21" font-weight="400">Not an automatic fallback</text>
+<polyline points="650,325 650,380" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<polyline points="980,325 980,380" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="50" y="595" width="325" height="165" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="68" y="629" fill="#202027" font-size="24" font-weight="700">Default: memory</text>
+<text x="68" y="664" fill="#202027" font-size="21" font-weight="400">SyntheticFoundation</text>
+<text x="68" y="692" fill="#202027" font-size="21" font-weight="400">Records lost on API restart</text>
+<text x="68" y="720" fill="#202027" font-size="21" font-weight="400">Memory audit is volatile</text>
+<rect x="450" y="595" width="325" height="165" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="468" y="629" fill="#202027" font-size="24" font-weight="700">Explicit: database</text>
+<text x="468" y="664" fill="#202027" font-size="21" font-weight="400">psycopg repository</text>
+<text x="468" y="692" fill="#202027" font-size="21" font-weight="400">Disposable database only</text>
+<text x="468" y="720" fill="#202027" font-size="21" font-weight="400">Private local socket</text>
+<polyline points="825,450 800,450 800,550 215,550 215,595" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="246" y="539" fill="#5A5662" font-size="20" font-weight="400">default</text>
+<polyline points="980,520 980,575 615,575 615,595" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="1000" y="560" fill="#5A5662" font-size="20" font-weight="400">DB preview</text>
+<rect x="825" y="595" width="325" height="165" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="843" y="629" fill="#202027" font-size="24" font-weight="700">PostgreSQL preview</text>
+<text x="843" y="664" fill="#202027" font-size="21" font-weight="400">Alembic 0001 + 0002</text>
+<text x="843" y="692" fill="#202027" font-size="21" font-weight="400">Records + append-only audit</text>
+<text x="843" y="720" fill="#202027" font-size="21" font-weight="400">Same data across API restart</text>
+<polyline points="775,665 825,665" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="780" y="621" width="30" height="32" rx="4" fill="white" />
+<text x="786" y="643" fill="#5A5662" font-size="20" font-weight="400" />
+<rect x="450" y="820" width="700" height="135" rx="8" fill="#F2EFF3" stroke="#ACA5AF" stroke-width="2" />
+<text x="468" y="854" fill="#202027" font-size="24" font-weight="700">Write and audit boundary</text>
+<text x="468" y="889" fill="#202027" font-size="21" font-weight="400">Successful data mutation + SUCCEEDED audit share a transaction.</text>
+<text x="468" y="917" fill="#202027" font-size="21" font-weight="400">Authorization and denial events are separate audit writes.</text>
+<polyline points="615,760 615,820" fill="none" stroke="#202027" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="50" y="820" width="325" height="135" rx="8" fill="#FCECEE" stroke="#BD2637" stroke-width="2" />
+<text x="68" y="854" fill="#202027" font-size="24" font-weight="700">Source constraints</text>
+<text x="68" y="889" fill="#202027" font-size="21" font-weight="400">Fictional data only</text>
+<text x="68" y="917" fill="#202027" font-size="21" font-weight="400">Not production readiness</text>
+<rect x="50" y="1000" width="525" height="120" rx="8" fill="#FCECEE" stroke="#BD2637" stroke-width="2" />
+<text x="68" y="1034" fill="#202027" font-size="24" font-weight="700">PROPOSED / NOT CONNECTED</text>
+<text x="68" y="1069" fill="#202027" font-size="21" font-weight="400">Production login and real identities.</text>
+<rect x="625" y="1000" width="525" height="120" rx="8" fill="#FCECEE" stroke="#BD2637" stroke-width="2" />
+<text x="643" y="1034" fill="#202027" font-size="24" font-weight="700">BLOCKED IN THIS LAB</text>
+<text x="643" y="1069" fill="#202027" font-size="21" font-weight="400">Approval, submission and document issue.</text>
+<text x="50" y="1160" fill="#5A5662" font-size="20" font-weight="400">Logical geometry only. Database mode is explicit; a memory-mode pass does not prove persistence.</text>
+<text x="68" y="1097" fill="#202027" font-size="21" font-weight="400">External integrations are not connected.</text><text x="50" y="1193" fill="#5A5662" font-size="20" font-weight="400">Migration tooling uses Alembic + SQLAlchemy. Application queries use psycopg connection contexts.</text></g></svg>

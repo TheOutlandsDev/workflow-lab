@@ -57,7 +57,7 @@
     {
       "path": "PROGRAM-SHA256SUMS",
       "bytes": 3703,
-      "sha256": "36ad1dbad543fabe6c16242b173c2e49664657d9a8b52c3c90a2c8768a9495e5"
+      "sha256": "fde40bb7c46abd223de037523fd73232f05bf77a5fa27de6ae23fea5e1bf8530"
     },
     {
       "path": "PROVENANCE.md",
@@ -162,7 +162,7 @@
     {
       "path": "apps/web/package-lock.json",
       "bytes": 77665,
-      "sha256": "83b35940bbc4063fbbac7c449199ac572c693f9b5e6d1ba4317590d2078f1d6a"
+      "sha256": "489d0162f26cfd20e0f710561fe7be4ab7d0f45b386f13fd56a6d6f02c32a2bc"
     },
     {
       "path": "apps/web/package.json",

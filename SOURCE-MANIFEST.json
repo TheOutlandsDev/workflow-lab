@@ -316,13 +316,13 @@
     },
     {
       "path": "docs/test-operations.md",
-      "bytes": 2291,
-      "sha256": "460527b796afe182aeef045f2905a9b33b9729771d5f402c0ef115d1c4153181"
+      "bytes": 2626,
+      "sha256": "4b0ebb605d7503e2baf45c2edc323c9f29d8c26df2f7bf6b2bbab62c57d7d685"
     },
     {
       "path": "docs/test-operations.txt",
-      "bytes": 2291,
-      "sha256": "460527b796afe182aeef045f2905a9b33b9729771d5f402c0ef115d1c4153181"
+      "bytes": 2626,
+      "sha256": "4b0ebb605d7503e2baf45c2edc323c9f29d8c26df2f7bf6b2bbab62c57d7d685"
     },
     {
       "path": "docs/validation-results.json",

@@ -18,4 +18,6 @@ Configure `OUTLANDS_PG_BIN` and `OUTLANDS_PG_SHARE` for an existing PostgreSQL i
 
 The database test uses private Unix sockets and peer authentication, with TCP disabled. Its full Unix-socket path must fit the Linux 107-byte limit; a long checkout/TMPDIR now fails before database initialization with guidance to choose a shorter owner-private temporary directory. PostgreSQL settings deliberately favor a disposable exercise, including fsync off. They are not deployment configuration. The synthetic restore drill copies rows into another disposable database and compares counts, hashes, Decimal data, audit rows and sequences; it is not a production backup design.
 
+On PostgreSQL 14.24, the seeded replay may print `WARNING: password file "/dev/null" is not a plain file`. The harness sets `PGPASSFILE` to `/dev/null` and uses peer authentication on the temporary socket. Confirm the command exits with status `0` and compare its JSON with the [published seeded result](seeded-workflow-result.json).
+
 Run only reviewed commands in a dedicated checkout. The tests include controlled failure injection and temporary database creation/removal. They do not scan external targets, use a real identity account, invoke a game/server control plane, or accept real company data.
